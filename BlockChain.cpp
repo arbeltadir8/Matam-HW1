@@ -23,3 +23,12 @@ void BlockChain::addblock(string sender, string reciver, const unsigned int
   head = ptr;
 }
 
+int BlockChainGetSize(const BlockChain& blockChain) {
+  int counter = 0;
+  const BlockChain *current_block = &blockChain;
+  while(current_block->next != nullptr) {
+    counter++;
+    current_block = current_block->next;
+  }
+  return counter;
+}
