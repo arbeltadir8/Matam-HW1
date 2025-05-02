@@ -20,9 +20,20 @@ typedef unsigned int (*updateFunction)(unsigned int);
  *
 */
 struct BlockChain {
-    // You may add any fields you believe are necessary
-};
+  string sender;
+  string reciver;
+  unsigned int value;
+  BlockChain * next;
 
+ static BlockChain* head;
+
+ BlockChain(string = "", string = "", const unsigned int = 0);
+ ~BlockChain();
+private:
+ void addblock(string sender, string reciver, const unsigned int
+   value);
+
+};
 
 /**
  * BlockChainGetSize - returns the number of Blocks in the BlockChain
