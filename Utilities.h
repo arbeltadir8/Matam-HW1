@@ -23,3 +23,8 @@ string hash(int key, const string& value1, const string& value2);
  * getErrorMessage - Returns the error message for the program
 */
 string getErrorMessage();
+
+namespace Utilities {
+ string hash(int key, const string& value1, const string& value2);
+ string getErrorMessage();
+}
