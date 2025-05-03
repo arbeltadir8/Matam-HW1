@@ -17,6 +17,10 @@ struct Transaction {
     unsigned int value;
     string sender;
     string receiver;
+
+ Transaction();
+ Transaction(string sender, string recevier, unsigned int value = 0);
+ ~Transaction();
 };
 
 

@@ -7,6 +7,13 @@
 using std::ofstream;
 using namespace std;
 
+Transaction::Transaction(): value(0), sender(""), receiver("") {}
+
+Transaction::Transaction(string sender, string recevier, unsigned int value)
+: value(value), sender(sender), receiver(receiver) {}
+
+Transaction::~Transaction(){}
+
 void TransactionDumpInfo(const Transaction& transaction, ofstream& file){
   file << "Sender Name:" << transaction.sender << endl;
   file << "Receiver Name:" << transaction.receiver << endl;
