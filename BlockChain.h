@@ -28,8 +28,7 @@ struct BlockChain {
 
  BlockChain(const Transaction& transaction, string time);
  ~BlockChain();
-private:
- void addBlock(const Transaction& transaction, string time);
+ static void addBlock(const Transaction& transaction, string time);
 
 };
 

@@ -44,3 +44,14 @@ int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name) 
   }
   return count;
 }
+
+void BlockChainAppendTransaction(
+        BlockChain& blockChain,
+        unsigned int value,
+        const string& sender,
+        const string& receiver,
+        const string& timestamp
+) {
+  Transaction tempTransaction(sender, receiver, value);
+  BlockChain::addBlock(tempTransaction, timestamp);
+}
