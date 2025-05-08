@@ -1,6 +1,4 @@
-
 #pragma once
-
 #include <string>
 
 using std::string;
@@ -16,15 +14,13 @@ using std::string;
  * @return The hashed message
  *
 */
-string hash(int key, const string& value1, const string& value2);
 
-
-/**
- * getErrorMessage - Returns the error message for the program
-*/
-string getErrorMessage();
-
-namespace Utilities {
+namespace UtilitiesFunctions {
  string hash(int key, const string& value1, const string& value2);
+
+
+ /**
+  * getErrorMessage - Returns the error message for the program
+ */
  string getErrorMessage();
 }

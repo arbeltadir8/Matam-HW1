@@ -1,5 +1,3 @@
-#pragma once
-
 #include "Transaction.h"
 #include "Utilities.h"
 #include <iostream>
@@ -9,7 +7,7 @@ using namespace std;
 
 Transaction::Transaction(): value(0), sender(""), receiver("") {}
 
-Transaction::Transaction(string sender, string recevier, unsigned int value)
+Transaction::Transaction(string sender, string receiver, unsigned int value)
 : value(value), sender(sender), receiver(receiver) {}
 
 Transaction::~Transaction(){}
@@ -21,5 +19,5 @@ void TransactionDumpInfo(const Transaction& transaction, ofstream& file){
   }
 
 string TransactionHashedMessage(const Transaction& transaction){
-  return Utilities::hash(transaction.value, transaction.sender, transaction.receiver);
+  return UtilitiesFunctions::hash(transaction.value, transaction.sender, transaction.receiver);
   }
