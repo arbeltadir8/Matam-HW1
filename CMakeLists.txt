@@ -6,6 +6,5 @@ set(CMAKE_CXX_STANDARD 11)
 add_executable(HW1_2425A
         main.cpp
         Utilities.cpp
-        BlockChain.cpp
         Transaction.cpp
 )
