@@ -22,14 +22,14 @@ typedef unsigned int (*updateFunction)(unsigned int);
 struct BlockChain {
 
   Transaction transaction;
- string time;
+  string time;
   BlockChain * next;
- static BlockChain* head;
+  static BlockChain* head;
 
  BlockChain(const Transaction& transaction, string time);
  ~BlockChain();
 private:
- void addBlock(const Transaction& transaction);
+ void addBlock(const Transaction& transaction, string time);
 
 };
 

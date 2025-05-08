@@ -13,8 +13,8 @@ BlockChain::~BlockChain() {
     delete toDelete;
   }
 }
-void BlockChain::addBlock(const Transaction& transaction) {
-  BlockChain *ptr = new BlockChain(transaction);
+void BlockChain::addBlock(const Transaction& transaction, string time) {
+  BlockChain *ptr = new BlockChain(transaction, time);
   ptr -> next = head;
   head = ptr;
 }
@@ -27,4 +27,20 @@ int BlockChainGetSize(const BlockChain& blockChain) {
     current_block = current_block->next;
   }
   return counter;
+}
+
+int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name) {
+  BlockChain *currentBlock = BlockChain::head;
+  int count = 0;
+  while(currentBlock != nullptr) {
+    if(currentBlock->transaction.sender == name) {
+      count += currentBlock->transaction.value;
+    }
+
+    if(currentBlock->transaction.receiver == name) {
+      count -= currentBlock->transaction.value;
+    }
+    currentBlock = currentBlock->next;
+  }
+  return count;
 }
