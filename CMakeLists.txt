@@ -7,4 +7,5 @@ add_executable(HW1_2425A
         main.cpp
         Utilities.cpp
         Transaction.cpp
+        BlockChain.h
 )

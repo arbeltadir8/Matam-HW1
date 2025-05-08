@@ -1,8 +1,8 @@
 
 #include "BlockChain.h"
 
-BlockChain:: BlockChain(string sender, string reciver, const unsigned int
-  value) : sender(sender), reciver(reciver),value(value), next(nullptr) {}
+BlockChain:: BlockChain(const Transaction& transaction, string time):
+transaction(transaction), time(time){}
 
 
 BlockChain::~BlockChain() {
@@ -13,12 +13,8 @@ BlockChain::~BlockChain() {
     delete toDelete;
   }
 }
-void BlockChain::addblock(string sender, string reciver, const unsigned int
-  value) {
-  BlockChain *ptr = new BlockChain();
-  ptr -> sender = sender;
-  ptr -> reciver = reciver;
-  ptr -> value = value;
+void BlockChain::addBlock(const Transaction& transaction) {
+  BlockChain *ptr = new BlockChain(transaction);
   ptr -> next = head;
   head = ptr;
 }

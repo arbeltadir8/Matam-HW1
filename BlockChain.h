@@ -20,18 +20,16 @@ typedef unsigned int (*updateFunction)(unsigned int);
  *
 */
 struct BlockChain {
-  string sender;
-  string reciver;
-  unsigned int value;
-  BlockChain * next;
 
+  Transaction transaction;
+ string time;
+  BlockChain * next;
  static BlockChain* head;
 
- BlockChain(string = "", string = "", const unsigned int = 0);
+ BlockChain(const Transaction& transaction, string time);
  ~BlockChain();
 private:
- void addblock(string sender, string reciver, const unsigned int
-   value);
+ void addBlock(const Transaction& transaction);
 
 };
 
