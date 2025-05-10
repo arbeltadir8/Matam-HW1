@@ -19,16 +19,23 @@ typedef unsigned int (*updateFunction)(unsigned int);
  * BlockChain - Defining the new BlockChain Type
  *
 */
-struct BlockChain {
+
+
+struct Block {
 
   Transaction transaction;
   string time;
-  BlockChain * next;
-  static BlockChain* head;
+  Block * next;
 
- BlockChain(const Transaction& transaction, string time);
- ~BlockChain();
+ Block(const Transaction& transaction, string time);
+ Block();
+ ~Block();
  static void addBlock(const Transaction& transaction, string time);
+
+};
+
+struct BlockChain {
+ Block *head = nullptr;
 
 };
 

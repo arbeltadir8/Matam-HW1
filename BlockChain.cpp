@@ -1,18 +1,21 @@
 
 #include "BlockChain.h"
 
-BlockChain:: BlockChain(const Transaction& transaction, string time):
+Block:: Block(const Transaction& transaction, string time):
 transaction(transaction), time(time){}
 
+Block:: Block(): time(""){}
 
-BlockChain::~BlockChain() {
-  BlockChain *head = this -> next;
+
+Block::~Block() {
+  Block *head = this -> next;
   while(head != nullptr) {
-    BlockChain *toDelete = head;
+    Block *toDelete = head;
     head = head -> next;
     delete toDelete;
   }
 }
+
 void BlockChain::addBlock(const Transaction& transaction, string time) {
   BlockChain *ptr = new BlockChain(transaction, time);
   ptr -> next = head;
@@ -21,7 +24,7 @@ void BlockChain::addBlock(const Transaction& transaction, string time) {
 
 int BlockChainGetSize(const BlockChain& blockChain) {
   int counter = 0;
-  const BlockChain *current_block = &blockChain;
+  Block *current_block = blockChain.head;
   while(current_block->next != nullptr) {
     counter++;
     current_block = current_block->next;
@@ -30,7 +33,7 @@ int BlockChainGetSize(const BlockChain& blockChain) {
 }
 
 int BlockChainPersonalBalance(const BlockChain& blockChain, const string& name) {
-  BlockChain *currentBlock = BlockChain::head;
+  const Block *currentBlock = blockChain.head;
   int count = 0;
   while(currentBlock != nullptr) {
     if(currentBlock->transaction.sender == name) {
@@ -52,11 +55,10 @@ void BlockChainAppendTransaction(
         const string& receiver,
         const string& timestamp
 ) {
-  Transaction tempTransaction(sender, receiver, value);
-  blockChain.transaction = tempTransaction;
-  blockChain.time = timestamp;
-  blockChain.next = BlockChain::head;
-  BlockChain::head = &blockChain;
+  Transaction transaction(sender, receiver, value);
+  Block newBlock(transaction, timestamp);
+  newBlock.next = blockChain.head;
+  blockChain.head = &newBlock;
 }
 
 void BlockChainAppendTransaction(
@@ -64,8 +66,17 @@ void BlockChainAppendTransaction(
         const Transaction& transaction,
         const string& timestamp
 ) {
-  blockChain.transaction = transaction;
-  blockChain.time = timestamp;
-  blockChain.next = BlockChain::head;
-  BlockChain::head = &blockChain;
+  Block newBlock(transaction, timestamp);
+  newBlock.next = blockChain.head;
+  blockChain.head = &newBlock;
+}
+
+BlockChain BlockChainLoad(ifstream& file) {
+  unsigned int value;
+  string sender, receiver, time;
+  BlockChain blockchain;
+  while(file >> sender >> receiver >> value >> time){
+    BlockChainAppendTransaction(blockchain, value, sender, receiver, time);
+  }
+  return blockchain;
 }
