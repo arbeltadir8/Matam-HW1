@@ -53,5 +53,19 @@ void BlockChainAppendTransaction(
         const string& timestamp
 ) {
   Transaction tempTransaction(sender, receiver, value);
-  BlockChain::addBlock(tempTransaction, timestamp);
+  blockChain.transaction = tempTransaction;
+  blockChain.time = timestamp;
+  blockChain.next = BlockChain::head;
+  BlockChain::head = &blockChain;
+}
+
+void BlockChainAppendTransaction(
+        BlockChain& blockChain,
+        const Transaction& transaction,
+        const string& timestamp
+) {
+  blockChain.transaction = transaction;
+  blockChain.time = timestamp;
+  blockChain.next = BlockChain::head;
+  BlockChain::head = &blockChain;
 }
