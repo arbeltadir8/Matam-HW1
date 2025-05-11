@@ -1,5 +1,6 @@
-
+#pragma once
 #include "BlockChain.h"
+#include "Transaction.h"
 
 Block:: Block(const Transaction& transaction, string time):
 transaction(transaction), time(time){}
@@ -79,4 +80,9 @@ BlockChain BlockChainLoad(ifstream& file) {
     BlockChainAppendTransaction(blockchain, value, sender, receiver, time);
   }
   return blockchain;
+}
+
+void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
+  TransactionDumpInfo(blockChain.head->transaction, file);
+  file << blockChain.head->time;
 }
