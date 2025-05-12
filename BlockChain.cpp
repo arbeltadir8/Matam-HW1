@@ -89,7 +89,7 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   for(int i = 1; currentBlock != nullptr ; i++) {
     file << i << "." << std::endl;
     TransactionDumpInfo(currentBlock->transaction, file);
-    file << "Transaction timestamp: " << blockChain.head->time << std::endl;
+    file << "Transaction timestamp: " << currentBlock->time << std::endl;
     currentBlock = currentBlock->next;
   }
 }
@@ -99,6 +99,7 @@ void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
   while(currentBlock != nullptr) {
     file << std::endl;
     file << TransactionHashedMessage(currentBlock->transaction);
+    currentBlock = currentBlock->next;
   }
 }
 

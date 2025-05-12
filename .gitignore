@@ -16,3 +16,4 @@ compile_commands.json
 
 # Temporary files from editors (e.g. vim swap files)
 *.swp
+tests/verify.target
