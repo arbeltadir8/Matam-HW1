@@ -101,9 +101,23 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
     string tempHash;
     file >> tempHash;
     if(TransactionHashedMessage(currentBlock->transaction) == tempHash) {
+      currentBlock = currentBlock->next;
       continue;
     }
     return false;
   }
   return true;
+}
+
+void BlockChainCompress(BlockChain& blockChain) {
+  Block *currentBlock = blockChain.head;
+  while(currentBlock != nullptr && currentBlock->next != nullptr) {
+    if(currentBlock->transaction.sender == currentBlock->next->transaction.sender &&
+      currentBlock->transaction.receiver == currentBlock->next->transaction.receiver) {
+      currentBlock->transaction.value += currentBlock->next->transaction.value;
+      currentBlock->next = currentBlock->next->next;
+      } else {
+        currentBlock = currentBlock->next;
+      }
+  }
 }
