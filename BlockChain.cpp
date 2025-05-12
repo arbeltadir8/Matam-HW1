@@ -90,6 +90,7 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
     file << i << "." << std::endl;
     TransactionDumpInfo(currentBlock->transaction, file);
     file << "Transaction timestamp: " << blockChain.head->time << std::endl;
+    currentBlock = currentBlock->next;
   }
 }
 
