@@ -37,6 +37,8 @@ struct Block {
 struct BlockChain {
  Block *head = nullptr;
 
+ BlockChain() : head(nullptr){}
+ ~BlockChain();
 };
 
 /**
@@ -174,4 +176,4 @@ void BlockChainCompress(BlockChain& blockChain);
 void BlockChainTransform(BlockChain& blockChain, updateFunction function);
 
 
-void Blockkdelete(BlockChain& blockchain)
+void BlockChainkDelete(BlockChain& blockchain);

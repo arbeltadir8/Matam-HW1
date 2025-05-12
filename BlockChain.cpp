@@ -7,7 +7,6 @@ transaction(transaction), time(time){}
 Block:: Block(): time(""){}
 
 Block::~Block() {
-
 }
 
 int BlockChainGetSize(const BlockChain& blockChain) {
@@ -59,14 +58,13 @@ void BlockChainAppendTransaction(
   blockChain.head = newBlock;
 }
 
-void BlockChainkdelete(BlockChain& blockChain) {
-  Block* currentBlock = blockChain.head;
+BlockChain::~BlockChain() {
+  Block* currentBlock = head;
   while(currentBlock != nullptr) {
     Block* delete_block = currentBlock;
     currentBlock = currentBlock->next;
     delete delete_block;
   }
-  blockChain.head = nullptr;
 }
 
 BlockChain BlockChainLoad(ifstream& file) {
