@@ -59,6 +59,16 @@ void BlockChainAppendTransaction(
   blockChain.head = newBlock;
 }
 
+void BlockChainkdelete(BlockChain& blockChain) {
+  Block* currentBlock = blockChain.head;
+  while(currentBlock != nullptr) {
+    Block* delete_block = currentBlock;
+    currentBlock = currentBlock->next;
+    delete delete_block;
+  }
+  blockChain.head = nullptr;
+}
+
 BlockChain BlockChainLoad(ifstream& file) {
   unsigned int value;
   string sender, receiver, time;

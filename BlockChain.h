@@ -172,3 +172,6 @@ void BlockChainCompress(BlockChain& blockChain);
  * @param function a pointer to a transform function
 */
 void BlockChainTransform(BlockChain& blockChain, updateFunction function);
+
+
+void Blockkdelete(BlockChain& blockchain)
