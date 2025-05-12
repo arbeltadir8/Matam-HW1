@@ -84,8 +84,13 @@ BlockChain BlockChainLoad(ifstream& file) {
 }
 
 void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
-  TransactionDumpInfo(blockChain.head->transaction, file);
-  file << "Transaction timestamp: " << blockChain.head->time;
+  Block *currentBlock = blockChain.head;
+  file << "BlockChain Info:" << std::endl;
+  for(int i = 1; currentBlock != nullptr ; i++) {
+    file << i << "." << std::endl;
+    TransactionDumpInfo(currentBlock->transaction, file);
+    file << "Transaction timestamp: " << blockChain.head->time << std::endl;
+  }
 }
 
 void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
