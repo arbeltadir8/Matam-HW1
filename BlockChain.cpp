@@ -94,3 +94,16 @@ void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
     file << TransactionHashedMessage(currentBlock->transaction);
   }
 }
+
+bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
+  Block *currentBlock = blockChain.head;
+  while(currentBlock != nullptr) {
+    string tempHash;
+    file >> tempHash;
+    if(TransactionHashedMessage(currentBlock->transaction) == tempHash) {
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
