@@ -1,4 +1,3 @@
-#pragma once
 #include "BlockChain.h"
 #include "Transaction.h"
 
@@ -7,14 +6,8 @@ transaction(transaction), time(time){}
 
 Block:: Block(): time(""){}
 
-
 Block::~Block() {
-  Block *head = this -> next;
-  while(head != nullptr) {
-    Block *toDelete = head;
-    head = head -> next;
-    delete toDelete;
-  }
+
 }
 
 int BlockChainGetSize(const BlockChain& blockChain) {
@@ -51,9 +44,9 @@ void BlockChainAppendTransaction(
         const string& timestamp
 ) {
   Transaction transaction(sender, receiver, value);
-  Block newBlock(transaction, timestamp);
-  newBlock.next = blockChain.head;
-  blockChain.head = &newBlock;
+  Block *newBlock = new Block(transaction, timestamp);
+  newBlock->next = blockChain.head;
+  blockChain.head = newBlock;
 }
 
 void BlockChainAppendTransaction(
@@ -61,9 +54,9 @@ void BlockChainAppendTransaction(
         const Transaction& transaction,
         const string& timestamp
 ) {
-  Block newBlock(transaction, timestamp);
-  newBlock.next = blockChain.head;
-  blockChain.head = &newBlock;
+  Block *newBlock = new Block(transaction, timestamp);
+  newBlock->next = blockChain.head;
+  blockChain.head = newBlock;
 }
 
 BlockChain BlockChainLoad(ifstream& file) {
