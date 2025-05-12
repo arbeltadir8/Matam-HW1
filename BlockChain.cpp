@@ -121,3 +121,11 @@ void BlockChainCompress(BlockChain& blockChain) {
       }
   }
 }
+
+void BlockChainTransform(BlockChain& blockChain, updateFunction function) {
+  Block *currentBlock = blockChain.head;
+  while(currentBlock != nullptr) {
+    currentBlock->transaction.value = function(currentBlock->transaction.value);
+    currentBlock = currentBlock->next;
+  }
+}
