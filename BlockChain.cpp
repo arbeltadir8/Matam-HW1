@@ -17,12 +17,6 @@ Block::~Block() {
   }
 }
 
-void BlockChain::addBlock(const Transaction& transaction, string time) {
-  BlockChain *ptr = new BlockChain(transaction, time);
-  ptr -> next = head;
-  head = ptr;
-}
-
 int BlockChainGetSize(const BlockChain& blockChain) {
   int counter = 0;
   Block *current_block = blockChain.head;
