@@ -13,9 +13,9 @@ Transaction::Transaction(string sender, string receiver, unsigned int value)
 Transaction::~Transaction(){}
 
 void TransactionDumpInfo(const Transaction& transaction, ofstream& file){
-  file << "Sender Name:" << transaction.sender << endl;
-  file << "Receiver Name:" << transaction.receiver << endl;
-  file << "Transaction Value:" << transaction.value << endl;
+  file << "Sender Name: " << transaction.sender << endl;
+  file << "Receiver Name: " << transaction.receiver << endl;
+  file << "Transaction Value: " << transaction.value << endl;
   }
 
 string TransactionHashedMessage(const Transaction& transaction){

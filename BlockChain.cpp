@@ -43,9 +43,7 @@ void BlockChainAppendTransaction(
         const string& timestamp
 ) {
   Transaction transaction(sender, receiver, value);
-  Block *newBlock = new Block(transaction, timestamp);
-  newBlock->next = blockChain.head;
-  blockChain.head = newBlock;
+  BlockChainAppendTransaction(blockChain, transaction, timestamp);
 }
 
 void BlockChainAppendTransaction(
@@ -54,8 +52,16 @@ void BlockChainAppendTransaction(
         const string& timestamp
 ) {
   Block *newBlock = new Block(transaction, timestamp);
-  newBlock->next = blockChain.head;
-  blockChain.head = newBlock;
+  newBlock->next = nullptr;
+  Block  *currentBlock = blockChain.head;
+  if(blockChain.head == nullptr) {
+    blockChain.head = newBlock;
+  }else{
+    while(currentBlock->next != nullptr) {
+      currentBlock = currentBlock->next;
+    }
+    currentBlock->next = newBlock;
+  }
 }
 
 BlockChain::~BlockChain() {
@@ -79,7 +85,7 @@ BlockChain BlockChainLoad(ifstream& file) {
 
 void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   TransactionDumpInfo(blockChain.head->transaction, file);
-  file << blockChain.head->time;
+  file << "Transaction timestamp: " << blockChain.head->time;
 }
 
 void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
