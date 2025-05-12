@@ -86,3 +86,11 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
   TransactionDumpInfo(blockChain.head->transaction, file);
   file << blockChain.head->time;
 }
+
+void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
+  Block *currentBlock = blockChain.head;
+  while(currentBlock != nullptr) {
+    file << std::endl;
+    file << TransactionHashedMessage(currentBlock->transaction);
+  }
+}
