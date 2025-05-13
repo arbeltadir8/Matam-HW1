@@ -132,7 +132,9 @@ void BlockChainCompress(BlockChain& blockChain) {
     if(currentBlock->transaction.sender == currentBlock->next->transaction.sender &&
       currentBlock->transaction.receiver == currentBlock->next->transaction.receiver) {
       currentBlock->transaction.value += currentBlock->next->transaction.value;
+      Block *toDelete = currentBlock->next;
       currentBlock->next = currentBlock->next->next;
+      delete toDelete;
       } else {
         currentBlock = currentBlock->next;
       }

@@ -21,14 +21,12 @@ int main(int argc, char** argv) {
 
     if(operation == "format") {
         ofstream target_output(target);
-        BlockChain tempBlockChain  = BlockChainLoad(source_input);
-        BlockChainDump(tempBlockChain,target_output);
+        BlockChainDump(BlockChainLoad(source_input),target_output);
     }
 
     if(operation == "hash") {
         ofstream target_output(target);
-        BlockChain tempBlockChain  = BlockChainLoad(source_input);
-        BlockChainDumpHashed(tempBlockChain, target_output);
+        BlockChainDumpHashed(BlockChainLoad(source_input), target_output);
     }
 
     if(operation == "compress") {
@@ -39,8 +37,7 @@ int main(int argc, char** argv) {
     }
 
     if(operation == "verify") {
-        BlockChain tempBlockChain  = BlockChainLoad(source_input);
-        if(BlockChainVerifyFile(tempBlockChain, target_input)) {
+        if(BlockChainVerifyFile(BlockChainLoad(source_input), target_input)) {
             cout << "Verification passed" << std::endl;
         } else {
             cout << "Verification failed" << std::endl;
