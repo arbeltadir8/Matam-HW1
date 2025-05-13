@@ -22,8 +22,9 @@ Tell us a bit about yourselves!
 	- Desirable grade in Matam: 100
 	- which TA's song you liked the most: Rivka Avital :)
 
-	- Second student's name:
-	- Favorite singer:
-	- Favorite song:
-	- Desirable grade in Matam:
-	- which TA's song you liked the most: 
+	- Second student's name: Oren Miorov
+	- Favorite singer: Sia
+	- Favorite song: Genius
+	- Desirable grade in Matam: 100
+	- which TA's song you liked the most: Rivka Avital
+ 
