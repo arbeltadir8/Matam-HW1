@@ -1,4 +1,7 @@
 #include "BlockChain.h"
+
+#include <iostream>
+
 #include "Transaction.h"
 
 Block:: Block(const Transaction& transaction, string time):
@@ -12,7 +15,7 @@ Block::~Block() {
 int BlockChainGetSize(const BlockChain& blockChain) {
   int counter = 0;
   Block *current_block = blockChain.head;
-  while(current_block->next != nullptr) {
+  while(current_block != nullptr) {
     counter++;
     current_block = current_block->next;
   }
@@ -96,8 +99,10 @@ void BlockChainDump(const BlockChain& blockChain, ofstream& file) {
 
 void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
   Block *currentBlock = blockChain.head;
-  while(currentBlock != nullptr) {
-    file << std::endl;
+  for(int i = 0 ; currentBlock != nullptr ; i++) {
+    if(i > 0) {
+      file << std::endl;
+    }
     file << TransactionHashedMessage(currentBlock->transaction);
     currentBlock = currentBlock->next;
   }
@@ -105,6 +110,7 @@ void BlockChainDumpHashed(const BlockChain& blockChain, ofstream& file) {
 
 bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
   Block *currentBlock = blockChain.head;
+  currentBlock = blockChain.head;
   while(currentBlock != nullptr) {
     string tempHash;
     file >> tempHash;
@@ -116,6 +122,9 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
   }
   return true;
 }
+
+
+
 
 void BlockChainCompress(BlockChain& blockChain) {
   Block *currentBlock = blockChain.head;

@@ -8,28 +8,31 @@ using namespace std;
 
 int main(int argc, char** argv) {
 
+    if(argc != 4) {
+        UtilitiesFunctions::getErrorMessage();
+    }
+
     string operation = argv[1];
     string source = argv[2];
     ifstream source_input(source);
     string target = argv[3];
     ifstream target_input(target);
-    ofstream target_output(target);
 
-    if(argc != 4) {
-        UtilitiesFunctions::getErrorMessage();
-    }
 
     if(operation == "format") {
+        ofstream target_output(target);
         BlockChain tempBlockChain  = BlockChainLoad(source_input);
         BlockChainDump(tempBlockChain,target_output);
     }
 
     if(operation == "hash") {
+        ofstream target_output(target);
         BlockChain tempBlockChain  = BlockChainLoad(source_input);
         BlockChainDumpHashed(tempBlockChain, target_output);
     }
 
     if(operation == "compress") {
+        ofstream target_output(target);
         BlockChain tempBlockChain  = BlockChainLoad(source_input);
         BlockChainCompress(tempBlockChain);
         BlockChainDump(tempBlockChain,target_output);
@@ -38,9 +41,9 @@ int main(int argc, char** argv) {
     if(operation == "verify") {
         BlockChain tempBlockChain  = BlockChainLoad(source_input);
         if(BlockChainVerifyFile(tempBlockChain, target_input)) {
-            cout << "Verification passed";
+            cout << "Verification passed" << std::endl;
         } else {
-            cout << "Verification failed";
+            cout << "Verification failed" << std::endl;
         }
     }
 
