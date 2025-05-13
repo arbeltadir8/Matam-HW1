@@ -116,8 +116,13 @@ bool BlockChainVerifyFile(const BlockChain& blockChain, std::ifstream& file) {
     file >> tempHash;
     if(TransactionHashedMessage(currentBlock->transaction) == tempHash) {
       currentBlock = currentBlock->next;
+      tempHash = "";
       continue;
     }
+    return false;
+  }
+  string remindCheck;
+  if(file >> remindCheck) {
     return false;
   }
   return true;
