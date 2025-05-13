@@ -16,15 +16,15 @@ To make things a bit more fun, each TA added a link to song/video we would like 
 
 Tell us a bit about yourselves! 
 
-	- First student's name: Arbel Tadir
-	- Favorite singer: Yhuda Chen
-	- Favorite song: ember of youth
-	- Desirable grade in Matam: 100
-	- which TA's song you liked the most: Rivka Avital :)
+	- First student's name: Arbel Tadir.
+	- Favorite singer: Yhuda Chen.
+	- Favorite song: ember of youth.
+	- Desirable grade in Matam: 100.
+	- which TA's song you liked the most: let me alone.
 
 	- Second student's name: Oren Miorov
 	- Favorite singer: Sia
 	- Favorite song: Genius
 	- Desirable grade in Matam: 100
-	- which TA's song you liked the most: Rivka Avital
+	- which TA's song you liked the most: let me alone.
  
