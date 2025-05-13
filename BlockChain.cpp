@@ -45,7 +45,10 @@ void BlockChainAppendTransaction(
         const string& receiver,
         const string& timestamp
 ) {
-  Transaction transaction(sender, receiver, value);
+  Transaction transaction;
+  transaction.sender = sender;
+  transaction.value = value;
+  transaction.receiver = receiver;
   BlockChainAppendTransaction(blockChain, transaction, timestamp);
 }
 

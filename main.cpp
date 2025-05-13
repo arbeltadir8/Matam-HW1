@@ -9,7 +9,7 @@ using namespace std;
 int main(int argc, char** argv) {
 
     if(argc != 4) {
-        cout << UtilitiesFunctions::getErrorMessage() << endl;
+        cout << getErrorMessage() << endl;
         return 0;
     }
 
@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
             cout << "Verification failed" << std::endl;
         }
     } else {
-        cout << UtilitiesFunctions::getErrorMessage() << endl;
+        cout << getErrorMessage() << endl;
         return 0;
     }
 
